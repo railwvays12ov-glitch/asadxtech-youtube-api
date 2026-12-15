@@ -1,4 +1,4 @@
-# YouTube Downloader API
+# YouTube API (ASDxTECH)
 
 YouTube video and audio download links. Hosted on Vercel, usable from the bot and anywhere else.
 
@@ -6,11 +6,14 @@ YouTube video and audio download links. Hosted on Vercel, usable from the bot an
 
 All endpoints except health need the API key, as header `x-api-key: YOUR_KEY` or query `?key=YOUR_KEY`.
 
-- `GET /api/health` — service status, whether the API key is set
-- `GET /api/download?url=<YouTube link>&format=mp4` — video download link
-- `GET /api/download?url=<YouTube link>&format=mp3` — audio download link
+- `GET /api/health` — service status, whether the API key is set (no key needed)
+- `GET /api/info?url=<YouTube link>` — title, channel, thumbnail
+- `GET /api/mp4?url=<YouTube link>` — MP4 download link (360p with sound)
+- `GET /api/mp3?url=<YouTube link>` — MP3 audio download link
+- `GET /api/search?query=<words>` — search YouTube videos
+- `GET /api/download?url=<YouTube link>&format=mp4|mp3` — same as mp4/mp3 with a format parameter
 
-The home page is a simple downloader: paste a YouTube link, choose MP4 or MP3, enter the API key, and tap the download button.
+Parameter-based API like the Instastalk API. The home page only lists the endpoints and parameters.
 
 ## Environment variables (Vercel project settings)
 

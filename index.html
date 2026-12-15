@@ -1,63 +1,31 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>YouTube Downloader</title>
+<title>YouTube API — ASDxTECH</title>
 <style>
-  body { font-family: system-ui, sans-serif; margin: 0; padding: 24px 16px; background: #0f0f0f; color: #f1f1f1; }
-  .box { max-width: 560px; margin: 0 auto; }
-  h1 { font-size: 22px; }
-  label { display: block; margin: 16px 0 6px; font-size: 14px; color: #ccc; }
-  input, select { width: 100%; box-sizing: border-box; padding: 12px; border-radius: 10px; border: 1px solid #333; background: #1a1a1a; color: #fff; font-size: 16px; }
-  button { width: 100%; margin-top: 18px; padding: 14px; border: 0; border-radius: 10px; background: #e62117; color: #fff; font-size: 16px; font-weight: 600; }
-  #result { margin-top: 20px; font-size: 15px; line-height: 1.5; word-break: break-word; }
-  #result img { width: 100%; border-radius: 10px; }
-  a.dl { display: block; text-align: center; margin-top: 14px; padding: 14px; border-radius: 10px; background: #1db954; color: #fff; font-weight: 700; text-decoration: none; }
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; background: #0f0f12; color: #f2f2f2; }
+  main { max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p { color: #b8b8c0; }
+  .ep { background: #1a1a20; border: 1px solid #2a2a33; border-radius: 12px; padding: 14px 16px; margin: 12px 0; }
+  code { color: #7ee2a8; word-break: break-all; }
+  .ep p { margin: 6px 0 0; font-size: 14px; }
+  footer { margin-top: 28px; color: #8a8a94; font-size: 14px; }
 </style>
 </head>
 <body>
-<div class="box">
-  <h1>YouTube Downloader</h1>
-  <label for="url">YouTube link</label>
-  <input id="url" type="url" placeholder="https://www.youtube.com/watch?v=...">
-  <label for="format">Format</label>
-  <select id="format">
-    <option value="mp4">Video (MP4)</option>
-    <option value="mp3">Audio (MP3)</option>
-  </select>
-  <label for="key">API key</label>
-  <input id="key" type="password" placeholder="Your API key">
-  <button id="go" type="button">Get download link</button>
-  <div id="result"></div>
-  <p style="margin-top:28px;color:#888;font-size:13px;text-align:center">Developer: Asad Rajar · ASDxTECH</p>
-</div>
-<script>
-document.getElementById('go').onclick = async () => {
-  const url = document.getElementById('url').value.trim();
-  const format = document.getElementById('format').value;
-  const key = document.getElementById('key').value.trim();
-  const box = document.getElementById('result');
-  if (!url || !key) { box.textContent = 'Paste the YouTube link and your API key first'; return; }
-  box.textContent = 'Loading, please wait';
-  try {
-    const r = await fetch('/api/download?url=' + encodeURIComponent(url) + '&format=' + format, {
-      headers: { 'x-api-key': key }
-    });
-    const d = await r.json();
-    if (!d.ok) { box.textContent = (d.error && d.error.message) || 'Download failed, try again'; return; }
-    box.innerHTML = '';
-    if (d.thumbnail) { const img = document.createElement('img'); img.src = d.thumbnail; box.appendChild(img); }
-    const t = document.createElement('div');
-    t.textContent = (d.title || 'Video') + (d.quality ? ' · ' + d.quality : '');
-    box.appendChild(t);
-    const a = document.createElement('a');
-    a.className = 'dl'; a.href = d.downloadUrl; a.textContent = 'Download ' + d.format.toUpperCase();
-    box.appendChild(a);
-  } catch (e) {
-    box.textContent = 'Could not reach the API, try again';
-  }
-};
-</script>
+<main>
+  <h1>YouTube API</h1>
+  <p>Parameter-based API. Every endpoint needs your API key: header <code>x-api-key</code> or query <code>?key=</code>.</p>
+  <div class="ep"><code>GET /api/info?url=&lt;youtube link&gt;&amp;key=</code><p>Video title, channel and thumbnail.</p></div>
+  <div class="ep"><code>GET /api/mp4?url=&lt;youtube link&gt;&amp;key=</code><p>MP4 download link (360p with sound).</p></div>
+  <div class="ep"><code>GET /api/mp3?url=&lt;youtube link&gt;&amp;key=</code><p>MP3 audio download link.</p></div>
+  <div class="ep"><code>GET /api/search?query=&lt;words&gt;&amp;key=</code><p>Search YouTube videos.</p></div>
+  <div class="ep"><code>GET /api/download?url=&lt;youtube link&gt;&amp;format=mp4|mp3&amp;key=</code><p>Same as /api/mp4 and /api/mp3, with a format parameter.</p></div>
+  <div class="ep"><code>GET /api/health</code><p>API status. No key needed.</p></div>
+  <footer>Developer: Asad Rajar · ASDxTECH</footer>
+</main>
 </body>
 </html>

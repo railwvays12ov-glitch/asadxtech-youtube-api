@@ -4,7 +4,7 @@ module.exports = async (req, res) => {
     ok: true,
     developer: 'Asad Rajar',
     service: 'youtube-downloader-api',
-    endpoints: ['/api/download?url=&format=mp4', '/api/download?url=&format=mp3'],
+    endpoints: ['/api/info?url=', '/api/mp4?url=', '/api/mp3?url=', '/api/search?query=', '/api/download?url=&format=mp4|mp3'],
     apiKeySet: !!String(process.env.API_KEY || '').trim(),
   });
 };

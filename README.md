@@ -23,3 +23,5 @@ After adding or changing environment variables, redeploy the project.
 - Download links come from free services tried in a chain, so one being down does not break the API.
 - Video is usually 360p with sound. Audio is usually 128kbps.
 - Download links expire after some hours, request a fresh one when needed.
+
+- Source lives on GitHub (ASDxTECH). Pushing to the main branch auto-deploys on Vercel.

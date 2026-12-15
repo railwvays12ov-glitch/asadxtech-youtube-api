@@ -1,0 +1,7 @@
+{
+  "name": "youtube-downloader-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "YouTube downloader API for ASAD-HELL-MD",
+  "engines": { "node": ">=18" }
+}

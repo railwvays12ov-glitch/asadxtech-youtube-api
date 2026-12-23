@@ -18,7 +18,17 @@ module.exports = async (req, res) => {
       return;
     }
     try {
-      const file = await fetch(result.downloadUrl, {
+      // Some providers wrap the real media URL base64-encoded in /stream/<b64>
+      // and their proxy answers 502; fetch the inner URL directly then.
+      let target = result.downloadUrl;
+      const m = target.match(/\/stream\/([A-Za-z0-9+/=_-]+)$/);
+      if (m) {
+        try {
+          const inner = Buffer.from(decodeURIComponent(m[1]), 'base64').toString('utf8');
+          if (/^https?:\/\//i.test(inner)) target = inner;
+        } catch (_) {}
+      }
+      const file = await fetch(target, {
         headers: { 'User-Agent': 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36' },
         signal: AbortSignal.timeout(55000),
         redirect: 'follow',
